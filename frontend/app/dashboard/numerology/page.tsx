@@ -1,8 +1,8 @@
 ﻿import type { Metadata } from "next";
-import { ComingSoon } from "@/components/dashboard/coming-soon";
+import { NumerologyView } from "@/components/dashboard/numerology-view";
 
 export const metadata: Metadata = { title: "Numerology" };
 
 export default function NumerologyPage() {
-  return <ComingSoon title="Numerology" description="Calculate your core numbers." phase="Phase 6" />;
+  return <NumerologyView />;
 }

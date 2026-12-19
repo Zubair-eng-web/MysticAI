@@ -29,3 +29,16 @@ export const forgotSchema = z.object({
 export type LoginValues = z.infer<typeof loginSchema>;
 export type RegisterValues = z.infer<typeof registerSchema>;
 export type ForgotValues = z.infer<typeof forgotSchema>;
+
+export const numerologySchema = z.object({
+  fullName: z.string().trim().min(2, "Enter your full name").max(100, "Name is too long"),
+  dateOfBirth: z
+    .string()
+    .min(1, "Select your date of birth")
+    .refine((v) => !Number.isNaN(Date.parse(v)), "Enter a valid date")
+    .refine((v) => new Date(v) <= new Date(), "Date cannot be in the future")
+    .refine((v) => new Date(v).getFullYear() >= 1900, "Year must be 1900 or later"),
+  language: z.enum(["en", "ur", "roman-ur", "sd"]),
+});
+
+export type NumerologyValues = z.infer<typeof numerologySchema>;
