@@ -50,7 +50,7 @@ Open http://localhost:3000
 - [x] **Phase 1** - Backend skeleton (FastAPI + health check + test), frontend scaffold
 - [x] **Phase 2** - Design system (white theme, colors, fonts, shared components)
 - [x] **Phase 3** (3A landing + public pages, 3B auth pages + dashboard layout) - UI: landing page, auth pages, dashboard layout (sidebar/topbar)
-- [ ] **Phase 4** - UI: Palm AI, Dream AI, Numerology, Assistant, Reports, History, Profile, Admin pages
+- [x] **Phase 4** - UI: Palm AI, Dream AI, Numerology, Assistant, Reports, History, Profile, Admin pages
 - [ ] **Phase 5** - Database + migrations + authentication (register/login/JWT/roles)
 - [ ] **Phase 6** - Numerology engine (deterministic Python + tests)
 - [ ] **Phase 7** - Gemini AI service + Dream AI
@@ -74,11 +74,11 @@ Open http://localhost:3000
 | 3B | Build (22 pages) + lint | SUCCESS / CLEAN |
 | 4A | Build (22 pages) + lint (dashboard home, numerology UI) | SUCCESS / CLEAN |
 | 4B+4C | Build (22 pages) + lint (Dream, Palm, Assistant, Reports, History, Notifications UI) | SUCCESS / CLEAN |
+| 4D | Build (27 pages) + lint (Profile, Settings, Privacy, Admin UI) | SUCCESS / CLEAN |
 
 ## Known Limitations
 - Palmistry, numerology and dream analysis are entertainment and self-reflection only.
 - Free-tier hosting limits can change; verify before deployment.
 - Dashboard and auth forms are UI only until Phase 5. Dashboard is not yet protected by login.
-
-
+- Admin pages are not protected yet. Server-side role checks arrive in Phase 5.
 

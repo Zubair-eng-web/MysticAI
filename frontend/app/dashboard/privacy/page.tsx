@@ -1,8 +1,8 @@
 ﻿import type { Metadata } from "next";
-import { ComingSoon } from "@/components/dashboard/coming-soon";
+import { PrivacyView } from "@/components/dashboard/privacy-view";
 
-export const metadata: Metadata = { title: "Privacy" };
+export const metadata: Metadata = { title: "Privacy Center" };
 
 export default function PrivacyCenterPage() {
-  return <ComingSoon title="Privacy" description="Export or delete your data." phase="Phase 11" />;
+  return <PrivacyView />;
 }

@@ -56,3 +56,28 @@ export const dreamSchema = z.object({
 });
 
 export type DreamValues = z.infer<typeof dreamSchema>;
+
+export const profileSchema = z.object({
+  fullName: z.string().trim().min(2, "Enter your full name").max(100, "Name is too long"),
+  email: z.string().email("Enter a valid email address"),
+  language: z.enum(["en", "ur", "roman-ur", "sd"]),
+  dateFormat: z.enum(["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"]),
+});
+
+export const passwordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Enter your current password"),
+    newPassword: z
+      .string()
+      .min(8, "Use at least 8 characters")
+      .regex(/[A-Za-z]/, "Include at least one letter")
+      .regex(/[0-9]/, "Include at least one number"),
+    confirmPassword: z.string(),
+  })
+  .refine((d) => d.newPassword === d.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
+export type ProfileValues = z.infer<typeof profileSchema>;
+export type PasswordValues = z.infer<typeof passwordSchema>;
