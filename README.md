@@ -13,11 +13,13 @@ AI-powered palm image analysis, dream interpretation, numerology and a conversat
 - **CV:** OpenCV, NumPy, MediaPipe Hands
 - **Deploy:** Netlify (frontend), Render (backend), Supabase (DB/storage)
 
+## Policy
+All features are implemented in code. No n8n, Zapier or similar no-code tools are used.
+
 ## Project Structure
     mysticai/
       frontend/   Next.js app
       backend/    FastAPI app
-      n8n/        optional automation workflows
       docs/       architecture, api, deployment, security
 
 ## Run Locally (Windows PowerShell)
@@ -45,7 +47,7 @@ Open http://localhost:3000
 ## Development Roadmap (progress tracker)
 
 - [x] **Phase 0** - Project folders, README, .gitignore
-- [ ] **Phase 1** - Backend skeleton (FastAPI + health check + test), frontend scaffold
+- [x] **Phase 1** - Backend skeleton (FastAPI + health check + test), frontend scaffold
 - [ ] **Phase 2** - Design system (white theme, colors, fonts, shared components)
 - [ ] **Phase 3** - UI: landing page, auth pages, dashboard layout (sidebar/topbar)
 - [ ] **Phase 4** - UI: Palm AI, Dream AI, Numerology, Assistant, Reports, History, Profile, Admin pages
@@ -56,7 +58,7 @@ Open http://localhost:3000
 - [ ] **Phase 9** - Assistant (LangChain/LangGraph, validated tools)
 - [ ] **Phase 10** - Reports (PDF), history, notifications
 - [ ] **Phase 11** - Admin dashboard, analytics, privacy center
-- [ ] **Phase 12** - n8n workflows (optional)
+- [ ] **Phase 12** - Background tasks and notifications (FastAPI BackgroundTasks, no n8n/Zapier)
 - [ ] **Phase 13** - Full testing pass
 - [ ] **Phase 14** - Deployment (Netlify + Render + Supabase)
 - [ ] **Phase 15** - Final docs
@@ -64,7 +66,9 @@ Open http://localhost:3000
 ## Tests Executed
 | Phase | Test | Result |
 |---|---|---|
-| - | - | - |
+| 1 | Backend health check (pytest) | PASSED (1 passed) |
+| 1 | Frontend production build (npm run build) | SUCCESS |
 
 ## Known Limitations
 (Will be updated as the project grows.)
+
