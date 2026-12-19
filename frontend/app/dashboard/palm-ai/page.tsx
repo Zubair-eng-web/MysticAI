@@ -1,8 +1,8 @@
 ﻿import type { Metadata } from "next";
-import { ComingSoon } from "@/components/dashboard/coming-soon";
+import { PalmView } from "@/components/dashboard/palm-view";
 
 export const metadata: Metadata = { title: "Palm AI" };
 
 export default function PalmPage() {
-  return <ComingSoon title="Palm AI" description="Upload a palm image for a reflection." phase="Phase 8" />;
+  return <PalmView />;
 }

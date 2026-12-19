@@ -1,8 +1,8 @@
 ﻿import type { Metadata } from "next";
-import { ComingSoon } from "@/components/dashboard/coming-soon";
+import { ListView } from "@/components/dashboard/list-view";
 
 export const metadata: Metadata = { title: "Reports" };
 
 export default function ReportsPage() {
-  return <ComingSoon title="Reports" description="Your saved reports." phase="Phase 10" />;
+  return <ListView title="Reports" description="Your saved Palm, Dream, Numerology and combined reports." icon="reports" emptyTitle="No reports yet" emptyText="Generate an analysis and save it as a report to see it here." filters={["All", "Palm", "Dream", "Numerology", "Combined"]} />;
 }

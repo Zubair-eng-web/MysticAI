@@ -42,3 +42,17 @@ export const numerologySchema = z.object({
 });
 
 export type NumerologyValues = z.infer<typeof numerologySchema>;
+
+export const dreamSchema = z.object({
+  title: z.string().trim().min(2, "Enter a title").max(120, "Title is too long"),
+  description: z.string().trim().min(20, "Describe your dream in at least 20 characters").max(5000, "Description is too long"),
+  dreamDate: z
+    .string()
+    .min(1, "Select the dream date")
+    .refine((v) => !Number.isNaN(Date.parse(v)), "Enter a valid date"),
+  emotions: z.string().max(200, "Too long").optional(),
+  category: z.enum(["", "recurring", "lucid", "nightmare", "other"]),
+  language: z.enum(["en", "ur", "roman-ur", "sd"]),
+});
+
+export type DreamValues = z.infer<typeof dreamSchema>;

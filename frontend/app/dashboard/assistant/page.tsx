@@ -1,8 +1,8 @@
 ﻿import type { Metadata } from "next";
-import { ComingSoon } from "@/components/dashboard/coming-soon";
+import { AssistantView } from "@/components/dashboard/assistant-view";
 
 export const metadata: Metadata = { title: "Assistant" };
 
 export default function AssistantPage() {
-  return <ComingSoon title="Assistant" description="Chat with the MysticAI Assistant." phase="Phase 9" />;
+  return <AssistantView />;
 }

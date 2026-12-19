@@ -1,8 +1,8 @@
 ﻿import type { Metadata } from "next";
-import { ComingSoon } from "@/components/dashboard/coming-soon";
+import { ListView } from "@/components/dashboard/list-view";
 
 export const metadata: Metadata = { title: "Notifications" };
 
 export default function NotificationsPage() {
-  return <ComingSoon title="Notifications" description="Updates about your analyses." phase="Phase 10" />;
+  return <ListView title="Notifications" description="Updates about your analyses and account." icon="notifications" emptyTitle="No notifications" emptyText="You are all caught up." filters={["All", "Unread"]} />;
 }
