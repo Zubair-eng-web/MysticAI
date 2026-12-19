@@ -1,0 +1,70 @@
+﻿# MysticAI - All-in-One Intelligent Self-Discovery Platform
+
+> Discover Patterns. Explore Yourself. Understand Your Dreams.
+
+AI-powered palm image analysis, dream interpretation, numerology and a conversational assistant.
+
+**Disclaimer:** Palmistry, numerology and dream interpretation are for entertainment and self-reflection only. Not scientific predictions, not medical or psychological advice.
+
+## Tech Stack
+- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, React Hook Form, Zod, TanStack Query, Recharts
+- **Backend:** Python 3.11+, FastAPI, SQLAlchemy, Alembic, PostgreSQL
+- **AI:** Google Gemini (free API key) via provider-independent layer
+- **CV:** OpenCV, NumPy, MediaPipe Hands
+- **Deploy:** Netlify (frontend), Render (backend), Supabase (DB/storage)
+
+## Project Structure
+    mysticai/
+      frontend/   Next.js app
+      backend/    FastAPI app
+      n8n/        optional automation workflows
+      docs/       architecture, api, deployment, security
+
+## Run Locally (Windows PowerShell)
+
+### Backend
+    cd backend
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    Copy-Item .env.example .env
+    uvicorn app.main:app --reload
+
+Open http://localhost:8000/docs
+
+### Backend tests
+    cd backend
+    pytest -v
+
+### Frontend
+    cd frontend
+    npm run dev
+
+Open http://localhost:3000
+
+## Development Roadmap (progress tracker)
+
+- [x] **Phase 0** - Project folders, README, .gitignore
+- [ ] **Phase 1** - Backend skeleton (FastAPI + health check + test), frontend scaffold
+- [ ] **Phase 2** - Design system (white theme, colors, fonts, shared components)
+- [ ] **Phase 3** - UI: landing page, auth pages, dashboard layout (sidebar/topbar)
+- [ ] **Phase 4** - UI: Palm AI, Dream AI, Numerology, Assistant, Reports, History, Profile, Admin pages
+- [ ] **Phase 5** - Database + migrations + authentication (register/login/JWT/roles)
+- [ ] **Phase 6** - Numerology engine (deterministic Python + tests)
+- [ ] **Phase 7** - Gemini AI service + Dream AI
+- [ ] **Phase 8** - Palm AI (upload validation, OpenCV/MediaPipe pipeline)
+- [ ] **Phase 9** - Assistant (LangChain/LangGraph, validated tools)
+- [ ] **Phase 10** - Reports (PDF), history, notifications
+- [ ] **Phase 11** - Admin dashboard, analytics, privacy center
+- [ ] **Phase 12** - n8n workflows (optional)
+- [ ] **Phase 13** - Full testing pass
+- [ ] **Phase 14** - Deployment (Netlify + Render + Supabase)
+- [ ] **Phase 15** - Final docs
+
+## Tests Executed
+| Phase | Test | Result |
+|---|---|---|
+| - | - | - |
+
+## Known Limitations
+(Will be updated as the project grows.)
