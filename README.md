@@ -49,7 +49,7 @@ Open http://localhost:3000
 - [x] **Phase 0** - Project folders, README, .gitignore
 - [x] **Phase 1** - Backend skeleton (FastAPI + health check + test), frontend scaffold
 - [x] **Phase 2** - Design system (white theme, colors, fonts, shared components)
-- [ ] **Phase 3** - UI: landing page, auth pages, dashboard layout (sidebar/topbar)
+- [ ] **Phase 3** (3A landing + public pages done, 3B auth + dashboard pending) - UI: landing page, auth pages, dashboard layout (sidebar/topbar)
 - [ ] **Phase 4** - UI: Palm AI, Dream AI, Numerology, Assistant, Reports, History, Profile, Admin pages
 - [ ] **Phase 5** - Database + migrations + authentication (register/login/JWT/roles)
 - [ ] **Phase 6** - Numerology engine (deterministic Python + tests)
@@ -74,4 +74,5 @@ Open http://localhost:3000
 ## Known Limitations
 - Palmistry, numerology and dream analysis are entertainment and self-reflection only.
 - Free-tier hosting limits can change; verify before deployment.
+
 
