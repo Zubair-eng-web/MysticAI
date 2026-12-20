@@ -29,3 +29,6 @@ inspect_*.txt
 palm_batch_report.txt
 palm_debug.png
 palm_canvas_*.png
+
+palm_audit_report.txt
+docs/_info_for_claude.txt
