@@ -6,6 +6,28 @@ AI-powered palm image analysis, dream interpretation, numerology and a conversat
 
 **Disclaimer:** Palmistry, numerology and dream interpretation are for entertainment and self-reflection only. Not scientific predictions, not medical or psychological advice.
 
+## Screenshots
+
+### Demo Video
+
+[Watch the MysticAI demo](docs/videos/bandicam-2026-12-20-demo.mp4)
+
+### Dashboard
+
+![MysticAI Dashboard](docs/screenshots/screenshot-171.png)
+
+### Numerology
+
+![MysticAI Numerology](docs/screenshots/screenshot-166.png)
+
+### Application Screens
+
+| | |
+|---|---|
+| ![Screenshot 167](docs/screenshots/screenshot-167.png) | ![Screenshot 168](docs/screenshots/screenshot-168.png) |
+| ![Screenshot 169](docs/screenshots/screenshot-169.png) | ![Screenshot 170](docs/screenshots/screenshot-170.png) |
+| ![Screenshot 172](docs/screenshots/screenshot-172.png) | |
+
 ## Tech Stack
 - **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, React Hook Form, Zod, TanStack Query, Recharts
 - **Backend:** Python 3.11+, FastAPI, SQLAlchemy, Alembic, PostgreSQL
@@ -76,6 +98,7 @@ Open http://localhost:3100
 | 2 | Frontend build with design system | SUCCESS |
 | 2 | Frontend lint (npm run lint) | CLEAN |
 | 3A | Build (8 pages) + lint | SUCCESS / CLEAN |
+
 | 3B | Build (22 pages) + lint | SUCCESS / CLEAN |
 | 4A | Build (22 pages) + lint (dashboard home, numerology UI) | SUCCESS / CLEAN |
 | 4B+4C | Build (22 pages) + lint (Dream, Palm, Assistant, Reports, History, Notifications UI) | SUCCESS / CLEAN |
