@@ -1,29 +1,18 @@
-﻿"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
+import { AnimatedBorder, type BorderVariant } from "@/components/ui/animated-border";
 import { cn } from "@/lib/utils";
 
 type Props = {
   children: ReactNode;
   className?: string;
   interactive?: boolean;
+  variant?: BorderVariant;
 };
 
-export function Card({ children, className, interactive = true }: Props) {
-  const reduce = useReducedMotion();
-
+export function Card({ children, className, interactive = true, variant = "subtle" }: Props) {
   return (
-    <motion.div
-      whileHover={interactive && !reduce ? { y: -4 } : undefined}
-      transition={{ type: "spring", stiffness: 300, damping: 22 }}
-      className={cn(
-        "gradient-border rounded-card border border-line bg-white p-6 shadow-card transition-shadow duration-300",
-        interactive && "hover:shadow-card-hover",
-        className,
-      )}
-    >
+    <AnimatedBorder variant={variant} interactive={interactive} className={cn("p-6", className)}>
       {children}
-    </motion.div>
+    </AnimatedBorder>
   );
 }

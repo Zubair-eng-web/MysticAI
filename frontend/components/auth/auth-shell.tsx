@@ -10,7 +10,7 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white"><Sparkles size={18} /></span>
           MysticAI
         </Link>
-        <div className="rounded-card border border-line bg-white p-7 shadow-card">
+        <div className="ab ab-conic relative rounded-card border border-line bg-white p-7 shadow-card">
           <h1 className="text-2xl font-bold text-ink">{title}</h1>
           <p className="mt-1 text-sm text-muted">{subtitle}</p>
           <div className="mt-6">{children}</div>
@@ -20,3 +20,4 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
     </main>
   );
 }
+

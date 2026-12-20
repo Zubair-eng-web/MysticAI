@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,7 +17,7 @@ const items = [
 export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white" data-accent="dashboard">
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
           <p className="flex items-center gap-2 font-display text-lg font-bold text-ink">

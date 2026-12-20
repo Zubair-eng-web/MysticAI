@@ -1,33 +1,61 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { AuthShell } from "@/components/auth/auth-shell";
-import { Field } from "@/components/auth/field";
 import { Button } from "@/components/ui/button";
-import { forgotSchema, type ForgotValues } from "@/lib/schemas";
+import { forgotPassword } from "@/lib/api";
+
+const inputClass = "mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-primary";
 
 export function ForgotForm() {
-  const [notice, setNotice] = useState("");
-  const { register, handleSubmit, formState: { errors } } = useForm<ForgotValues>({ resolver: zodResolver(forgotSchema) });
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    const value = email.trim();
+    if (!/^\S+@\S+\.\S+$/.test(value)) {
+      setError("Enter a valid email address.");
+      return;
+    }
+    setBusy(true);
+    try {
+      await forgotPassword(value);
+      setSent(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <AuthShell
-      title="Reset your password"
-      subtitle="Enter your email and we will send a reset link."
-      footer={<Link href="/login" className="font-medium text-primary hover:underline">Back to log in</Link>}
+      title="Forgot your password?"
+      subtitle="Enter your email and we will send you a reset link."
+      footer={<>Remembered it? <Link href="/login" className="font-medium text-primary hover:underline">Back to log in</Link></>}
     >
-      <form
-        noValidate
-        onSubmit={handleSubmit(() => setNotice("Backend is not connected yet. Password reset will work after Phase 5."))}
-        className="space-y-4"
-      >
-        <Field label="Email" type="email" autoComplete="email" placeholder="you@example.com" error={errors.email} {...register("email")} />
-        {notice && <p role="status" className="rounded-lg bg-lavender px-3 py-2 text-sm text-primary">{notice}</p>}
-        <Button type="submit" className="w-full">Send reset link</Button>
-      </form>
+      {sent ? (
+        <p role="status" className="rounded-lg bg-lavender px-3 py-3 text-sm text-ink">
+          If an account with that email exists, a reset link has been sent. The link works for 1 hour. Check your spam folder too.
+        </p>
+      ) : (
+        <form noValidate onSubmit={onSubmit} className="space-y-4">
+          <label className="block text-sm font-medium text-ink">
+            Email
+            <input type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+          </label>
+          {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-danger">{error}</p>}
+          <Button type="submit" className="w-full" disabled={busy}>{busy ? "Sending..." : "Send reset link"}</Button>
+        </form>
+      )}
     </AuthShell>
   );
 }
+
+export const ForgotPasswordForm = ForgotForm;
+export default ForgotForm;

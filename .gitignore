@@ -1,4 +1,4 @@
-﻿node_modules/
+node_modules/
 .next/
 __pycache__/
 *.pyc
@@ -8,3 +8,24 @@ __pycache__/
 *.log
 .DS_Store
 backend/uploads/
+
+*.db
+.pytest_cache/
+code_dump.txt
+.env.*
+!.env.example
+backend/models/
+backend/palm_debug*.png
+
+_backup_*/
+inspect_report.txt
+palm_detect_debug.jpg
+palm_tune.png
+
+# added in Phase 13B
+test_palms/
+*.bak
+inspect_*.txt
+palm_batch_report.txt
+palm_debug.png
+palm_canvas_*.png

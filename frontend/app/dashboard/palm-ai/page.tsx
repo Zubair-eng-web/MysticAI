@@ -1,8 +1,8 @@
-﻿import type { Metadata } from "next";
-import { PalmView } from "@/components/dashboard/palm-view";
+import type { Metadata } from "next";
+import { PalmTabs } from "@/components/palm/palm-tabs";
 
 export const metadata: Metadata = { title: "Palm AI" };
 
 export default function PalmPage() {
-  return <PalmView />;
+  return <PalmTabs />;
 }

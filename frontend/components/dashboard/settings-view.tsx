@@ -1,8 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Notice } from "@/components/ui/notice";
+import { FeedbackCard } from "@/components/dashboard/feedback-card";
 
 type Toggle = { id: string; label: string; text: string };
 
@@ -48,6 +49,7 @@ export function SettingsView() {
         ))}
       </Card>
       {notice && <Notice>{notice}</Notice>}
+      <FeedbackCard />
     </div>
   );
 }

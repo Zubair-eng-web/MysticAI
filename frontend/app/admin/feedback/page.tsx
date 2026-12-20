@@ -1,17 +1,13 @@
-﻿import type { Metadata } from "next";
-import { MessageSquareWarning } from "lucide-react";
+import type { Metadata } from "next";
 import { AdminPage } from "@/components/admin/admin-page";
-import { Card } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/empty-state";
+import { FeedbackView } from "@/components/admin/admin-views";
 
 export const metadata: Metadata = { title: "Admin - Feedback" };
 
-export default function AdminFeedback() {
+export default function AdminFeedbackPage() {
   return (
-    <AdminPage title="Feedback" description="User suggestions and reports about inaccurate AI responses.">
-      <Card interactive={false}>
-        <EmptyState icon={MessageSquareWarning} title="No feedback yet" text="Feedback submitted by users will be listed here." />
-      </Card>
+    <AdminPage title="Feedback" description="Bug reports and ideas sent by users.">
+      <FeedbackView />
     </AdminPage>
   );
 }

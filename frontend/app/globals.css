@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 @theme {
   --color-primary: #6d4aff;
@@ -8,7 +8,7 @@
   --color-gold: #d6b36a;
   --color-ink: #17152b;
   --color-muted: #64748b;
-  --color-line: #e9e7f0;
+  --color-line: #d8d3ea;
   --color-surface: #f8fafc;
   --color-success: #16a34a;
   --color-danger: #dc2626;
@@ -39,47 +39,420 @@ h1, h2, h3, h4 {
   font-family: var(--font-display);
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }
 
-/* Animated purple gradient border (shown on hover) */
-.gradient-border {
-  position: relative;
+/* =====================================================================
+   ANIMATED BORDER DESIGN SYSTEM
+   Usage: element gets "relative ab ab-<variant>" plus its own radius.
+   The ring is a masked pseudo-element, so only the border is painted.
+   ===================================================================== */
+@property --ab-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
-.gradient-border::before {
+.ab {
+  --ab-width: 1.5px;
+  --ab-opacity: 0;
+  --ab-opacity-hover: 1;
+  --ab-gradient: linear-gradient(120deg, #6d4aff, #8b5cf6, #d6b36a, #6d4aff);
+  --mx: 50%;
+  --my: 50%;
+  isolation: isolate;
+}
+
+.ab::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(120deg, #6d4aff, #d6b36a, #8b5cf6, #6d4aff);
+  padding: var(--ab-width);
+  background: var(--ab-gradient);
   background-size: 300% 300%;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
-  opacity: 0;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: var(--ab-opacity);
   transition: opacity 0.3s ease;
-  animation: border-shift 6s linear infinite;
   pointer-events: none;
+  z-index: 1;
 }
 
-.gradient-border:hover::before {
+.ab:hover::before {
+  opacity: var(--ab-opacity-hover);
+}
+
+@keyframes ab-shift {
+  to { background-position: 300% 50%; }
+}
+
+@keyframes ab-spin {
+  to { --ab-angle: 360deg; }
+}
+
+@keyframes ab-scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(360%); }
+}
+
+/* Subtle: ordinary content. Ring appears and moves only on hover (no idle cost). */
+.ab-subtle {
+  --ab-gradient: linear-gradient(120deg, #c9bbff, #6d4aff, #d6b36a, #c9bbff);
+}
+.ab-subtle:hover::before {
+  animation: ab-shift 6s linear infinite;
+}
+
+/* Aurora: flowing purple / lavender / gold gradient. */
+.ab-aurora {
+  --ab-opacity: 0.55;
+  --ab-gradient: linear-gradient(120deg, #6d4aff, #8b5cf6, #d6b36a, #a78bfa, #6d4aff);
+}
+.ab-aurora::before {
+  animation: ab-shift 8s linear infinite;
+}
+
+/* Conic: a rotating conic-gradient ring. */
+.ab-conic {
+  --ab-opacity: 0.9;
+  --ab-gradient: conic-gradient(from var(--ab-angle), rgba(109, 74, 255, 0.15), #6d4aff, #8b5cf6, #d6b36a, rgba(109, 74, 255, 0.15));
+}
+.ab-conic::before {
+  background-size: 100% 100%;
+  animation: ab-spin 6s linear infinite;
+}
+
+/* Moving light: a short bright arc travels around the edge. */
+.ab-light {
+  --ab-opacity: 1;
+  --ab-gradient: conic-gradient(from var(--ab-angle), transparent 0 72%, rgba(109, 74, 255, 0.25) 84%, #6d4aff 96%, transparent 100%);
+}
+.ab-light::before {
+  background-size: 100% 100%;
+  animation: ab-spin 4s linear infinite;
+}
+
+/* Neon: conic ring plus a soft purple glow that grows on hover. */
+.ab-neon {
+  --ab-opacity: 0.9;
+  --ab-gradient: conic-gradient(from var(--ab-angle), rgba(109, 74, 255, 0.2), #6d4aff, #8b5cf6, rgba(109, 74, 255, 0.2));
+  box-shadow: 0 0 0 1px rgba(109, 74, 255, 0.1), 0 0 22px rgba(109, 74, 255, 0.16);
+  transition: box-shadow 0.3s ease;
+}
+.ab-neon::before {
+  background-size: 100% 100%;
+  animation: ab-spin 7s linear infinite;
+}
+.ab-neon:hover {
+  box-shadow: 0 0 0 1px rgba(109, 74, 255, 0.2), 0 0 34px rgba(109, 74, 255, 0.28);
+}
+
+/* Mouse follow: the ring and a faint inner glow follow the pointer. */
+.ab-mouse {
+  --ab-gradient: radial-gradient(260px circle at var(--mx) var(--my), #6d4aff, rgba(139, 92, 246, 0.5) 45%, transparent 75%);
+}
+.ab-mouse::before {
+  background-size: 100% 100%;
+}
+.ab-mouse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx) var(--my), rgba(109, 74, 255, 0.07), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.ab-mouse:hover::after {
   opacity: 1;
 }
 
-@keyframes border-shift {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 300% 50%; }
+/* Scan: slow conic ring plus a soft scan band sweeping down the panel. */
+.ab-scan {
+  overflow: hidden;
+  --ab-opacity: 0.8;
+  --ab-gradient: conic-gradient(from var(--ab-angle), rgba(109, 74, 255, 0.2), #6d4aff, #d6b36a, rgba(109, 74, 255, 0.2));
+}
+.ab-scan::before {
+  background-size: 100% 100%;
+  animation: ab-spin 9s linear infinite;
+}
+.ab-scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26%;
+  background: linear-gradient(180deg, transparent, rgba(109, 74, 255, 0.1));
+  border-bottom: 1px solid rgba(109, 74, 255, 0.3);
+  transform: translateY(-100%);
+  animation: ab-scan 5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.ab-scan[data-active="false"]::after {
+  display: none;
+}
+
+/* Gold: refined champagne accent. */
+.ab-gold {
+  --ab-opacity: 0.85;
+  --ab-gradient: linear-gradient(120deg, #d6b36a, #f1dfae, #d6b36a, #b8944a, #d6b36a);
+}
+.ab-gold::before {
+  animation: ab-shift 10s linear infinite;
+}
+
+/* Field: inputs. Ring lights up on hover and while focused. */
+.ab-field {
+  --ab-opacity-hover: 0.45;
+  --ab-gradient: linear-gradient(120deg, #6d4aff, #8b5cf6, #d6b36a, #6d4aff);
+}
+.ab-field:focus-within::before {
+  opacity: 1;
+  animation: ab-shift 6s linear infinite;
+}
+.ab-field[data-invalid="true"] {
+  --ab-gradient: linear-gradient(120deg, #dc2626, #f87171, #dc2626);
+}
+
+/* Gradient button shimmer. */
+.gbtn {
+  --ab-opacity: 0.9;
+}
+
+/* Simplify on small screens and for reduced motion. */
+@media (max-width: 767px) {
+  .ab::before,
+  .ab::after {
+    animation: none !important;
+  }
+  .ab-scan::after,
+  .ab-mouse::after {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .ab::before,
+  .ab::after {
+    animation: none !important;
+  }
+  .ab-scan::after {
+    display: none;
+  }
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* =====================================================================
+   PHASE 13E: PAGE ACCENTS, STRONGER BORDERS, HOVER SYSTEM
+   Every page sets data-accent on its shell. Colors come from --accent (borders, fills),
+   --accent-2 (companion), --accent-ink (text and icons, dark enough to read) and --accent-btn (button fill).
+   ===================================================================== */
+:root {
+  --accent: #6d4aff;
+  --accent-2: #d6b36a;
+  --accent-ink: #5b3be0;
+  --accent-btn: #6d4aff;
+  --ab-bw: 2px;
+  --bw-input: 1.5px;
+}
+/* Chrome draws 1.5px as 1px on normal (1x) screens, so use 2px there. */
+@media (max-resolution: 1.4dppx) {
+  :root { --bw-input: 2px; }
+}
+[data-accent="dashboard"]     { --accent: #6d4aff; --accent-2: #d6b36a; --accent-ink: #5b3be0; --accent-btn: #6d4aff; }
+[data-accent="palm"]          { --accent: #00bfa6; --accent-2: #38bdf8; --accent-ink: #00796b; --accent-btn: #00806f; }
+[data-accent="dream"]         { --accent: #a78bfa; --accent-2: #8b5cf6; --accent-ink: #6d4ad6; --accent-btn: #7c5ce0; }
+[data-accent="numerology"]    { --accent: #d6b36a; --accent-2: #a78bfa; --accent-ink: #8a6a1f; --accent-btn: #8f6b1c; }
+[data-accent="assistant"]     { --accent: #3b82f6; --accent-2: #22d3ee; --accent-ink: #1d5fd6; --accent-btn: #2563eb; }
+[data-accent="reports"]       { --accent: #14b8a6; --accent-2: #38bdf8; --accent-ink: #0f766e; --accent-btn: #0f8a7e; }
+[data-accent="history"]       { --accent: #6366f1; --accent-2: #a78bfa; --accent-ink: #4338ca; --accent-btn: #4f46e5; }
+[data-accent="notifications"] { --accent: #f97373; --accent-2: #fdba74; --accent-ink: #c23b3b; --accent-btn: #cf4040; }
+[data-accent="profile"]       { --accent: #38bdf8; --accent-2: #14b8a6; --accent-ink: #0369a1; --accent-btn: #0a7db8; }
+[data-accent="privacy"]       { --accent: #10b981; --accent-2: #14b8a6; --accent-ink: #047857; --accent-btn: #057a55; }
+[data-accent="settings"]      { --accent: #64748b; --accent-2: #94a3b8; --accent-ink: #475569; --accent-btn: #526077; }
+
+:focus-visible { outline-color: var(--accent); }
+
+/* Existing utility classes follow the page accent without editing every view. */
+[data-accent] .text-primary { color: var(--accent-ink); }
+[data-accent] .bg-primary { background-color: var(--accent-btn); }
+[data-accent] .bg-lavender,
+[data-accent] .hover\:bg-lavender:hover { background-color: color-mix(in srgb, var(--accent) 11%, #fff); }
+[data-accent] .hover\:text-primary:hover { color: var(--accent-ink); }
+[data-accent] .border-primary,
+[data-accent] .hover\:border-primary:hover,
+[data-accent] .focus\:border-primary:focus { border-color: var(--accent); }
+[data-accent] .accent-primary { accent-color: var(--accent-btn); }
+[data-accent] main h1::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* ---- Stronger borders ---- */
+.ab { --ab-width: 2px; }
+.ab.border {
+  --ab-width: var(--ab-bw);
+  border-width: var(--ab-bw);
+}
+.ab.border::before { inset: calc(var(--ab-bw) * -1); }
+.ab.ab-field { --ab-bw: var(--bw-input); }
+.ab-conic, .ab-light, .ab-neon, .ab-aqua { --ab-bw: 3px; }
+.ab.ab-scan, .ab.overflow-hidden { --ab-bw: 2px; }
+.ab.ab-scan::before, .ab.overflow-hidden::before { inset: 0; }
+
+:where(.ab.border:not([data-invalid="true"])) {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--color-line));
+  box-shadow: 0 1px 2px rgba(23, 21, 43, 0.04), 0 6px 20px -8px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+:where(.ab.border:not([data-invalid="true"])):hover {
+  border-color: var(--accent);
+  box-shadow: 0 12px 32px -10px color-mix(in srgb, var(--accent) 38%, transparent), 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+:where(.ab-field.border):focus-within { border-color: var(--accent); }
+
+/* Plain bordered boxes and form controls (list rows, selects, text areas). */
+:where(.border.border-line:not(.ab)) {
+  border-width: var(--bw-input);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--color-line));
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+:where(input.border.border-line:not(.ab), select.border.border-line:not(.ab), textarea.border.border-line:not(.ab)):focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* ---- Ring variants driven by the page accent ----
+   Conic rings now set the gradient on ::before, because --ab-angle is animated there.
+   (A gradient built on the parent keeps angle 0 and never rotates.) */
+.ab-subtle { --ab-gradient: linear-gradient(120deg, color-mix(in srgb, var(--accent) 45%, #fff), var(--accent), var(--accent-2), color-mix(in srgb, var(--accent) 45%, #fff)); }
+.ab-aurora { --ab-opacity: 0.7; --ab-gradient: linear-gradient(120deg, var(--accent), var(--accent-2), color-mix(in srgb, var(--accent) 55%, #fff), var(--accent-2), var(--accent)); }
+.ab-field { --ab-gradient: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent)); }
+.ab-mouse { --ab-gradient: radial-gradient(260px circle at var(--mx) var(--my), var(--accent), color-mix(in srgb, var(--accent-2) 55%, transparent) 45%, transparent 75%); }
+.ab-mouse::after { background: radial-gradient(320px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%); }
+.ab-conic::before {
+  background: conic-gradient(from var(--ab-angle), color-mix(in srgb, var(--accent) 15%, transparent), var(--accent), var(--accent-2), color-mix(in srgb, var(--accent) 15%, transparent));
+  background-size: 100% 100%;
+}
+.ab-light::before {
+  background: conic-gradient(from var(--ab-angle), transparent 0 70%, color-mix(in srgb, var(--accent) 30%, transparent) 84%, var(--accent) 96%, transparent 100%);
+  background-size: 100% 100%;
+}
+.ab-neon {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent), 0 0 22px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.ab-neon:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent), 0 0 34px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.ab-neon::before {
+  background: conic-gradient(from var(--ab-angle), color-mix(in srgb, var(--accent) 20%, transparent), var(--accent), var(--accent-2), color-mix(in srgb, var(--accent) 20%, transparent));
+  background-size: 100% 100%;
+}
+.ab-scan::before {
+  background: conic-gradient(from var(--ab-angle), color-mix(in srgb, var(--accent) 20%, transparent), var(--accent), var(--accent-2), color-mix(in srgb, var(--accent) 20%, transparent));
+  background-size: 100% 100%;
+}
+.ab-scan::after {
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 12%, transparent));
+  border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Aqua glow: a slow accent ring with a soft glow that grows on hover. */
+.ab-aqua { --ab-opacity: 0.95; transition: box-shadow 0.3s ease; }
+.ab-aqua::before {
+  background: conic-gradient(from var(--ab-angle), color-mix(in srgb, var(--accent) 15%, transparent), var(--accent), color-mix(in srgb, var(--accent-2) 80%, #fff), var(--accent), color-mix(in srgb, var(--accent) 15%, transparent));
+  background-size: 100% 100%;
+  animation: ab-spin 8s linear infinite;
+}
+.ab-aqua {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent), 0 0 26px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.ab-aqua:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent), 0 0 38px color-mix(in srgb, var(--accent) 36%, transparent);
+}
+
+/* ---- Hover details ---- */
+.ab[data-interactive="true"] svg.lucide { transition: transform 0.3s ease; }
+.ab[data-interactive="true"]:hover svg.lucide { transform: translateY(-1px) rotate(-6deg) scale(1.1); }
+
+.btn-accent {
+  background-image: linear-gradient(120deg, var(--accent-btn), color-mix(in srgb, var(--accent-btn) 70%, var(--accent-2)), var(--accent-btn));
+  background-size: 220% 100%;
+  background-position: 0% 0%;
+  transition: background-position 0.5s ease, transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-accent:hover { background-position: 100% 0%; }
+
+.nav-item { transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+.nav-item:hover { background: color-mix(in srgb, var(--accent) 9%, #fff); color: var(--accent-ink); transform: translateX(2px); }
+.nav-item svg.lucide { transition: transform 0.25s ease; }
+.nav-item:hover svg.lucide { transform: scale(1.12) rotate(-5deg); }
+.nav-item-active, .nav-item-active:hover { background: color-mix(in srgb, var(--accent) 14%, #fff); color: var(--accent-ink); transform: none; }
+.nav-indicator { background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+
+/* ---- Numerology cards ---- */
+.num-badge {
+  display: flex;
+  width: 3.75rem;
+  height: 3.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-ink);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 24%, #fff), color-mix(in srgb, var(--accent-2) 18%, #fff));
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, #fff);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.num-card:hover .num-badge {
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.kw-chip {
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, #fff);
+  background: color-mix(in srgb, var(--accent) 10%, #fff);
+  color: var(--accent-ink);
+  border-radius: 9999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* ---- Performance and accessibility ---- */
+html[data-fx="lite"] .ab::before,
+html[data-fx="lite"] .ab::after { animation: none !important; }
+@media (max-width: 767px) {
+  .ab-neon, .ab-aqua { box-shadow: none; }
+  .nav-item:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab[data-interactive="true"]:hover svg.lucide,
+  .nav-item:hover,
+  .nav-item:hover svg.lucide,
+  .num-card:hover .num-badge { transform: none; }
+  .btn-accent { transition: none; }
 }

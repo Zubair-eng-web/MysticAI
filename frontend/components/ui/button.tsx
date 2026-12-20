@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -6,9 +6,8 @@ type Variant = "primary" | "secondary" | "outline" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-primary text-white shadow-sm hover:bg-primary-dark hover:shadow-card-hover",
-  secondary: "bg-lavender text-primary hover:bg-[#e8e0ff]",
+  primary: "btn-accent text-white shadow-sm hover:shadow-card-hover",
+  secondary: "bg-lavender text-primary hover:brightness-95",
   outline: "border border-line bg-white text-ink hover:border-primary hover:text-primary",
   ghost: "text-muted hover:bg-lavender hover:text-primary",
 };
@@ -36,7 +35,7 @@ export function Button({
   ...rest
 }: Props) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50",
     variants[variant],
     sizes[size],
     className,
